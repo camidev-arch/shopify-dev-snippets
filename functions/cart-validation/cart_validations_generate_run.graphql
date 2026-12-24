@@ -1,0 +1,17 @@
+query CartInput {
+  buyerJourney {
+    step
+  }
+  cart {
+    lines {
+      quantity
+      merchandise {
+        ... on ProductVariant {
+          product {
+            vendor
+          }
+        }
+      }
+    }
+  }
+}
