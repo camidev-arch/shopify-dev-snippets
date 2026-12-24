@@ -1,0 +1,39 @@
+{% comment %}
+  Metafields on a product page, one example per type.
+  Change "custom" and the keys to match your own definitions.
+  Guide: https://cartstack.tech/metafields-in-liquid/
+{% endcomment %}
+
+{% assign fields = product.metafields.custom %}
+
+{%- comment -%} Single line text {%- endcomment -%}
+{% if fields.fabric.value != blank %}
+  <p>{{ fields.fabric.value | escape }}</p>
+{% endif %}
+
+{%- comment -%} Rich text: printing .value directly shows raw JSON {%- endcomment -%}
+{% if fields.care.value != blank %}
+  <h2>Care</h2>
+  {{ fields.care | metafield_tag }}
+{% endif %}
+
+{%- comment -%} True or false {%- endcomment -%}
+{% if fields.is_eco.value %}
+  <span class="badge">Eco</span>
+{% endif %}
+
+{%- comment -%} Image file {%- endcomment -%}
+{% assign image = fields.detail_image.value %}
+{% if image %}
+  {{ image | image_url: width: 800 | image_tag: loading: 'lazy', alt: image.alt }}
+{% endif %}
+
+{%- comment -%} List of text {%- endcomment -%}
+{% assign features = fields.features.value %}
+{% if features != blank %}
+  <ul>
+    {% for feature in features %}
+      <li>{{ feature | escape }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
